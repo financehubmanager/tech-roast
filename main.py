@@ -16,6 +16,11 @@ TEXT = (
 
 
 def main() -> None:
+    # Gate guard: the entry must stay inside the sealed scorer's limits
+    # (1-160 UTF-8 characters, not only whitespace). Fail loudly here
+    # rather than shipping an invalid line to the judge.
+    assert 1 <= len(TEXT) <= 160, f"entry is {len(TEXT)} chars, gate is 1-160"
+    assert TEXT.strip(), "entry must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="") as f:
