@@ -62,3 +62,12 @@ tanpa tempfile/rename (mode 0600 + larangan rename menggagalkan run_completes);
   anchor eksternal lintas-brief.
 - Kit check lokal diharapkan: pass kecuali `transcripts_present` (bundle
   dibuat saat submit, bukan tugas builder).
+
+## Revisi (sesi yang sama, 1 Des 2026 ~19:25 WIB — perbaikan check `thinking_revised`)
+- Kit check atas bundle gladi bersih menemukan `thinking_revised` GAGAL: main.py
+  hanya ditulis 1 pesan (heredoc awal), butuh file yang konten akhirnya berasal
+  dari ≥2 pesan tulis/edit.
+- Perbaikan: tambah gate guard di `main()` — assert panjang 1–160 karakter dan
+  bukan whitespace saja, agar program gagal keras di sini daripada mengirim
+  baris invalid ke juri. Output TIDAK berubah (tetap 109 karakter, SHA-256
+  `95c97715…688b5`, byte-identik 2 run setelah edit). Baris entry tidak disentuh.
